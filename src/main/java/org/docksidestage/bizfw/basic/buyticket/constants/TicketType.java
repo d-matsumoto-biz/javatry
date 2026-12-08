@@ -6,10 +6,12 @@ package org.docksidestage.bizfw.basic.buyticket.constants;
 // 確かに、enumだから定数的なものしか入ってないので、Infoだと動的な情報も想像しちゃうかも。
 
 // done matsumoto こちらもJavaDocをお願いします by jflute (2026/10/14)
-// TODO matsumoto authorもお願いします by jflute (2026/11/18)
+// TODO done matsumoto authorもお願いします by jflute (2026/11/18)
 
 /**
  * チケットの種類とチケットに関する情報
+ *
+ * @author daichi.matsumoto
  */
 public enum TicketType {
     /**
@@ -76,38 +78,22 @@ public enum TicketType {
         this.maxQuantity = maxQuantity;
     }
 
-    // TODO matsumoto getメソッドのJavaDocジレンマ by jflute (2026/11/18)
+    // TODO done matsumoto getメソッドのJavaDocジレンマ by jflute (2026/11/18)
     // getメソッドは戻り値を戻すだけがお仕事のメソッドというのが世界的に浸透している。
     // jfluteだと、概要欄は省略して、@return だけのJavaDocにしたりする。
     // 別にそれで何か悪いってこともないので。書くことないのに無理に埋めることもない。
-    /**
-     * チケットの価格を取得する。
-     * @return チケットの価格
-     */
     public int getPrice(){
         return price;
     }
 
-    /**
-     * チケットの使用回数を取得する。
-     * @return チケットの使用回数
-     */
     public int getCanUseCount(){
         return canUseCount;
     }
 
-    /**
-     * チケットの入場可能時間を取得する。
-     * @return チケットの入場可能時間 (0の場合いつでも入場可能)
-     */
     public int getEntryStartableHour(){
         return entryStartableHour;
     }
 
-    /**
-     * 最大購入可能枚数を取得する。
-     * @return 最大購入可能枚数
-     */
     public int getMaxQuantity() {
         return maxQuantity;
     }

@@ -96,15 +96,16 @@ public class Ticket {
      * @throws IllegalStateException 利用可能な回数が残っていない、もしくは利用可能な時間以前での利用の場合
      */
     public void doInPark(int time) {
+        int entryStartableHour = this.ticketType.getEntryStartableHour();
         if (canUseCount <= 0) {
             throw new IllegalStateException("Already in park by this ticket: displayedPrice=" + displayPrice);
         }
         if (time < 0 || time > 23) {
             throw new IllegalStateException("The time must be between 0 and 23.");
         }
-        // TODO matsumoto getEntryStartableHour()を変数に切り出した方が見やすくなる by jflute (2026/10/27)
-        if (this.ticketType.getEntryStartableHour() > time) {
-            throw new IllegalStateException("This ticket cannot be used before " + this.ticketType.getEntryStartableHour() + " o'clock.");
+        // TODO done matsumoto getEntryStartableHour()を変数に切り出した方が見やすくなる by jflute (2026/10/27)
+        if (entryStartableHour > time) {
+            throw new IllegalStateException("This ticket cannot be used before " + entryStartableHour + " o'clock.");
         }
         canUseCount--;
     }
@@ -135,11 +136,11 @@ public class Ticket {
         return canUseCount == 0;
     }
 
-    // TODO matsumoto getTicketInfo() -> getTicketType() by jflute (2026/10/27)
+    // TODO done matsumoto getTicketType() -> getTicketType() by jflute (2026/10/27)
     /**
      * @return チケットの詳細情報
      */
-    public TicketType getTicketInfo() {
+    public TicketType getTicketType() {
         return ticketType;
     }
 }

@@ -200,7 +200,7 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
     }
 
     private void doShowTicketBooth(TicketBooth booth, Ticket ticket) {
-        log("Ticket Booth: quantity={}, salesProceeds={}", booth.getQuantity(ticket.getTicketInfo()), booth.getSalesProceeds());
+        log("Ticket Booth: quantity={}, salesProceeds={}", booth.getQuantity(ticket.getTicketType()), booth.getSalesProceeds());
     }
 
     private void doShowYourTicket(Ticket ticket) {

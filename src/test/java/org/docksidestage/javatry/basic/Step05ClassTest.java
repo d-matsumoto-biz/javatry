@@ -198,7 +198,7 @@ public class Step05ClassTest extends PlainTestCase {
         // if (ticket.getTicketDays() == 2) {
         // そこから、正確に判定するまでの流れ。
         // (enumの前に、文字列で何かしら識別コードを持たせての話も)
-        switch (ticket.getTicketInfo()) {
+        switch (ticket.getTicketType()) {
         case TWO_DAY:
             log("two-day passport");
             break;
@@ -234,7 +234,7 @@ public class Step05ClassTest extends PlainTestCase {
     public void test_class_moreFix_wonder_night() {
         TicketBooth booth = new TicketBooth();
         TicketBuyResult result = booth.buyNightOnlyTwoDayPassport(10000);
-        log(result.getTicket().getTicketInfo());
+        log(result.getTicket().getTicketType());
         log(result.getTicket().getDisplayPrice());
         log(result.getChange());
 
@@ -260,7 +260,7 @@ public class Step05ClassTest extends PlainTestCase {
                 TicketType.ONE_DAY
         );
 
-        log("チケット価格: " + result.getTicket().getTicketInfo().getPrice());
+        log("チケット価格: " + result.getTicket().getTicketType().getPrice());
         log("お釣り: " + result.getChange());
 
         log(result.getTicket().isAlreadyIn());
@@ -282,7 +282,7 @@ public class Step05ClassTest extends PlainTestCase {
                 TicketType.NIGHT_ONLY_TWO_DAY
         );
 
-        log("チケット価格: " + result.getTicket().getTicketInfo().getPrice());
+        log("チケット価格: " + result.getTicket().getTicketType().getPrice());
         log("お釣り: " + result.getChange());
 
         log(result.getTicket().isAlreadyIn());
