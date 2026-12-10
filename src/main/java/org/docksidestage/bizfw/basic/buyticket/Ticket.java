@@ -103,7 +103,7 @@ public class Ticket {
         if (time < 0 || time > 23) {
             throw new IllegalStateException("The time must be between 0 and 23.");
         }
-        // TODO done matsumoto getEntryStartableHour()を変数に切り出した方が見やすくなる by jflute (2026/10/27)
+        // done matsumoto getEntryStartableHour()を変数に切り出した方が見やすくなる by jflute (2026/10/27)
         if (entryStartableHour > time) {
             throw new IllegalStateException("This ticket cannot be used before " + entryStartableHour + " o'clock.");
         }
@@ -136,7 +136,7 @@ public class Ticket {
         return canUseCount == 0;
     }
 
-    // TODO done matsumoto getTicketType() -> getTicketType() by jflute (2026/10/27)
+    // done matsumoto getTicketType() -> getTicketType() by jflute (2026/10/27)
     /**
      * @return チケットの詳細情報
      */
